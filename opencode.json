@@ -1,0 +1,10 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "qaLabMcp": {
+      "type": "local",
+      "command": ["py", "server.py"],
+      "enabled": true
+    }
+  }
+}

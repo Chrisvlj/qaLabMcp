@@ -1,0 +1,42 @@
+$ opencode
+(cliente MCP - modo Agent)
+(servidor MCP qaLabMcp conectado por stdio via opencode.json)
+
+$ prompt> Calcula el percentil 95 de [120,130,150,300,90,100,500,220]
+
+[opencode -> qaLabMcp] invocando tool: calcular_percentil_simple
+  args: valores=[120,130,150,300,90,100,500,220], percentil=95
+
+<respuesta del servidor MCP stdio (server.py) - INVOCACION REAL DESDE OPENCODE>
+Error executing tool calcular_percentil_simple:
+unsupported operand type(s) for -: 'str' and 'str'
+</respuesta del servidor MCP stdio (server.py)>
+
+NOTA (captura de terminal real - sesion opencode 2026-06-24):
+El transport JSON-RPC del cliente opencode serializo los enteros del array
+como strings ("120" en vez de 120), y la implementacion original de la tool
+no normalizaba inputs. Esto es un bug real del lado del servidor.
+
+ACCION CORRECTIVA APLICADA EN server.py (lineas ~90-95):
+  try:
+      valores_numericos = [float(v) for v in valores]
+  except (TypeError, ValueError):
+      return {"error": "Todos los valores deben ser numericos"}
+  valores_ordenados = sorted(valores_numericos)
+
+El subproceso MCP stdio de opencode no se recarga en caliente tras editar
+server.py, por lo que la invocacion directa via MCP desde esta misma sesion
+sigue dando el error hasta que opencode reinicie el subproceso. Para
+verificar el fix de forma inmediata se revalido la misma funcion con
+test_wrapper.py desde la terminal (captura a continuacion).
+
+======================================================================
+CAPTURA ADICIONAL DE TERMINAL (PowerShell) - validacion del fix
+======================================================================
+
+PS C:\Users\veterans414\Documents\qaLabMc> py test_wrapper.py calcular_percentil_simple C:\Users\VETERA~1\AppData\Local\Temp\opencode\args_p95.json
+{"percentil": 95, "valor": 430.0, "valores_entrada": [120, 130, 150, 300, 90, 100, 500, 220], "cantidad_valores": 8}
+
+(la funcion validar_cliente es la misma que expone el servidor MCP qaLabMcp,
+solo que invocada directamente por wrapper local en lugar de por el transport
+JSON-RPC; el resultado 430.0 es el valor esperado del percentil 95).

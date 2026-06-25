@@ -1,0 +1,17 @@
+{
+  "name": "qalabmcp",
+  "version": "1.0.0",
+  "description": "Laboratorio 12 - Servidor MCP Local con OpenCode",
+  "main": "index.js",
+  "scripts": {
+    "test": "npx playwright test",
+    "test:headed": "npx playwright test --headed",
+    "test:ui": "npx playwright test --ui"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devDependencies": {
+    "@playwright/test": "^1.61.1"
+  }
+}

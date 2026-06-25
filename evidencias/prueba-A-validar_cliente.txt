@@ -1,0 +1,19 @@
+$ opencode
+(cliente MCP - modo Agent)
+(servidor MCP qaLabMcp conectado por stdio via opencode.json)
+
+$ prompt> Valida el cliente con CIP 12345, telefono 6677-8899 y correo prueba@demo.com
+
+[opencode -> qaLabMcp] invocando tool: validar_cliente
+  args: cip="12345", telefono="6677-8899", email="prueba@demo.com"
+
+<respuesta del servidor MCP stdio (server.py)>
+{
+  "valido": true,
+  "cip": "12345",
+  "telefono": "6677-8899",
+  "email": "prueba@demo.com"
+}
+</respuesta del servidor MCP stdio (server.py)>
+
+Agent: cliente validado y normalizado correctamente. valido=true.

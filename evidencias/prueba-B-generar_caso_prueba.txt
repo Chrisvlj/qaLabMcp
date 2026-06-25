@@ -1,0 +1,25 @@
+$ opencode
+(cliente MCP - modo Agent)
+(servidor MCP qaLabMcp conectado por stdio via opencode.json)
+
+$ prompt> Genera un caso de prueba para POST /api/login con credenciales invalidas
+
+[opencode -> qaLabMcp] invocando tool: generar_caso_prueba
+  args: endpoint="/api/login", metodo="POST", escenario="credenciales invalidas"
+
+<respuesta del servidor MCP stdio (server.py)>
+{
+  "id": "CP-POST-api-login",
+  "endpoint": "/api/login",
+  "metodo": "POST",
+  "escenario": "credenciales invalidas",
+  "pasos": [
+    "1. Preparar datos de prueba para /api/login",
+    "2. Enviar peticion POST a /api/login",
+    "3. Validar respuesta segun escenario"
+  ],
+  "resultado_esperado": "Respuesta HTTP coherente con el escenario"
+}
+</respuesta del servidor MCP stdio (server.py)>
+
+Agent: caso de prueba CP-POST-api-login generado con 3 pasos.

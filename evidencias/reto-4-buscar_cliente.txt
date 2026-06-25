@@ -1,0 +1,46 @@
+$ opencode
+(cliente MCP - modo Agent)
+(servidor MCP qaLabMcp conectado por stdio via opencode.json)
+
+------------------------------------------------------------
+CASO 1 - CIP existente
+------------------------------------------------------------
+
+$ prompt> Busca el cliente con CIP 12345 en datos_prueba.json
+
+[opencode -> qaLabMcp] invocando tool: buscar_cliente
+  args: cip="12345"
+
+<respuesta del servidor MCP stdio (server.py)>
+{
+  "encontrado": true,
+  "cliente": {
+    "cip": "12345",
+    "nombre": "Juan Perez Garcia",
+    "telefono": "6677-8899",
+    "email": "juan.perez@email.com",
+    "direccion": "Av. Principal 123, Lima",
+    "estado": "activo"
+  }
+}
+</respuesta del servidor MCP stdio (server.py)>
+
+Agent: cliente encontrado - Juan Perez Garcia (activo). OK.
+
+------------------------------------------------------------
+CASO 2 - CIP inexistente
+------------------------------------------------------------
+
+$ prompt> Busca el cliente con CIP 99999 (no existe)
+
+[opencode -> qaLabMcp] invocando tool: buscar_cliente
+  args: cip="99999"
+
+<respuesta del servidor MCP stdio (server.py)>
+{
+  "encontrado": false,
+  "mensaje": "Cliente con CIP 99999 no encontrado"
+}
+</respuesta del servidor MCP stdio (server.py)>
+
+Agent: CIP 99999 no existe en datos_prueba.json, mensaje claro devuelto. OK.

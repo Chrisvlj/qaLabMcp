@@ -1,0 +1,44 @@
+{
+  "clientes": [
+    {
+      "cip": "12345",
+      "nombre": "Juan Pérez García",
+      "telefono": "6677-8899",
+      "email": "juan.perez@email.com",
+      "direccion": "Av. Principal 123, Lima",
+      "estado": "activo"
+    },
+    {
+      "cip": "67890",
+      "nombre": "María López Martínez",
+      "telefono": "9988-7766",
+      "email": "maria.lopez@email.com",
+      "direccion": "Jr. San Martín 456, Cusco",
+      "estado": "activo"
+    },
+    {
+      "cip": "11111",
+      "nombre": "Carlos Rodríguez Sánchez",
+      "telefono": "5544-3322",
+      "email": "carlos.rodriguez@email.com",
+      "direccion": "Calle Los Olivos 789, Arequipa",
+      "estado": "inactivo"
+    },
+    {
+      "cip": "22222",
+      "nombre": "Ana García Torres",
+      "telefono": "1122-3344",
+      "email": "ana.garcia@email.com",
+      "direccion": "Av. Javier Prado 1011, Trujillo",
+      "estado": "activo"
+    },
+    {
+      "cip": "33333",
+      "nombre": "Roberto Díaz Vargas",
+      "telefono": "5566-7788",
+      "email": "roberto.diaz@email.com",
+      "direccion": "Jr. Amazonas 1213, Piura",
+      "estado": "activo"
+    }
+  ]
+}

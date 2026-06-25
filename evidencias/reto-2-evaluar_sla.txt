@@ -1,0 +1,19 @@
+$ opencode
+(cliente MCP - modo Agent)
+(servidor MCP qaLabMcp conectado por stdio via opencode.json)
+
+$ prompt> Evalua si un p95 de 480ms cumple con un SLA de 500ms
+
+[opencode -> qaLabMcp] invocando tool: evaluar_sla
+  args: p95_ms=480, limite_ms=500
+
+<respuesta del servidor MCP stdio (server.py)>
+{
+  "p95_ms": 480,
+  "limite_ms": 500,
+  "cumple": true,
+  "diferencia_ms": 20
+}
+</respuesta del servidor MCP stdio (server.py)>
+
+Agent: p95=480ms <= limite=500ms -> cumple=true (margen 20ms). OK.
